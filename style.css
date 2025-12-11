@@ -1,0 +1,606 @@
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-around;
+}
+
+.menu {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.7);
+  color: #fff;
+  font-size: 1.5rem;
+  gap: 10px;
+  z-index: 10;
+}
+
+.menu.hidden {
+  display: none;
+}
+
+#startBtn{
+  height: 60px;
+  width: 300px;
+  font-weight: 400;
+  border: #0f172a 2px solid;
+  font-size: 20px;
+  padding: 10px;
+  border-radius:8px;
+  transition: .5s ease all;
+}
+
+#startBtn:hover{
+  transform: scale(1.04) translateY(+1px);
+
+}
+
+#startBtn:active{
+  transform: scale(0.99) translateY(-1px);
+}
+
+#resetBtn{
+  height: 60px;
+  width: 300px;
+  font-weight: 400;
+  border: #0f172a 2px solid;
+  font-size: 20px;
+  padding: 10px;
+  border-radius:8px;
+  transition: .5s ease all;
+}
+
+#resetBtn:hover{
+  transform: scale(1.04) translateY(+1px);
+
+}
+
+#resetBtn:active{
+  transform: scale(0.99) translateY(-1px);
+}
+
+.game-layout {
+  position: relative;
+  display: flex;           
+  align-items: center;
+}
+
+.sea {
+  position: relative;              
+  width: 1300px;
+  height: 650px;
+  border: 2px solid #0f172a;       
+  overflow: hidden;
+  background: linear-gradient(#0ea5e9, #0369a1, #0284c7);
+  background-size: 100% 100%;
+}
+
+.sea::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(255,255,255,0.3), transparent 60%),
+    linear-gradient(120deg, rgba(255,255,255,0.08) 25%, transparent 25%, transparent 50%, rgba(255,255,255,0.08) 50%, rgba(255,255,255,0.08) 75%, transparent 75%, transparent);
+  background-size: 100% 100%, 200px 200px;
+  mix-blend-mode: soft-light;
+  opacity: .7;
+  pointer-events: none;
+  animation: waterShine 12s linear infinite;
+}
+
+.sea::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow: inset 0 0 150px rgba(0, 0, 0, 0.35);
+}
+
+.quests { 
+  height: 650px; 
+  background: #fff; 
+  box-sizing: border-box; 
+  overflow-y: auto; 
+  width: 200px; 
+  padding: 10px; 
+  margin-left: 8px;
+  opacity: 1; 
+  pointer-events: auto; 
+  background: #0f172a; 
+  color: #e5e7eb; 
+  border-radius: 8px; 
+  border: 2px solid #0f172a; 
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.6); 
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; 
+  transition: width .25s ease, opacity .25s ease; 
+}
+
+.game-layout.quests-close .quests { 
+  width: 0px;
+  padding: 0px; 
+  border: none; 
+  border-radius: 2px; 
+  opacity: 0; 
+  pointer-events: none; 
+}
+
+#questsList{
+  padding-inline-start: 0px;
+}
+
+.quests-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(148,163,184,0.4);
+}
+
+.quests-title {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.quests-hotkey {
+  font-size: 15px;
+  opacity: 0.8;
+}
+
+.quests-hotkey-hint {
+  position: absolute;
+  right: 10px;
+  top: 4px;
+  padding: 4px 8px;
+  font-size: 12px;
+  background: rgba(15, 23, 42, 0.8);
+  color: #e5e7eb;
+  border-radius: 30px;
+  border: 1px solid rgba(148, 163, 184, 0.6);
+  pointer-events: none; 
+  opacity: 0;
+  transition: opacity .2s ease;
+}
+.game-layout.quests-close .quests-hotkey-hint {
+  opacity: 1;
+}
+
+.quest-item {
+  margin-bottom: 8px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: rgba(15,23,42,0.7);
+  border: 1px solid rgba(148,163,184,0.5);
+  font-size: 14px;
+  width: 165px;
+  list-style: none;
+}
+
+.quest-title {
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+.quest-progress {
+  position: relative;
+  margin-top: 6px;
+  height: 14px;
+  border-radius: 999px;
+  background: rgba(15,23,42,0.9);
+  border: 1px solid rgba(148,163,184,0.6);
+  overflow: hidden;
+}
+
+.quest-progress-bar {
+  position: absolute;
+  inset: 0;
+  width: 0;
+  background: linear-gradient(90deg, #22c55e, #a3e635);
+  transition: width 0.2s ease-out;
+}
+
+.quest-progress-label {
+  position: relative;
+  z-index: 1;
+  font-size: 10px;
+  text-align: center;
+  line-height: 14px;
+  color: #e5e7eb;
+}
+
+.quest-reward {
+  margin-top: 4px;
+  font-size: 11px;
+  opacity: 0.9;
+  color: #e5e7eb; 
+}
+
+.quest-item.completed {
+  text-decoration: line-through;
+  color: #9ca3af;
+  background: rgba(22,163,74,0.15);
+  border-color: rgba(22,163,74,0.5);
+}
+
+.quest-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.quest-left {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.quest-icon {
+  font-size: 16px;
+}
+
+.quest-badge {
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 999px;
+  border: 1px solid rgba(148,163,184,0.6);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+.quest-badge--coins {
+  background: rgba(234,179,8,0.15);
+  border-color: rgba(234,179,8,0.7);
+  color: #facc15;
+}
+
+.quest-badge--island {
+  background: rgba(59,130,246,0.15);
+  border-color: rgba(59,130,246,0.7);
+  color: #60a5fa;
+}
+
+.quest-badge--storm {
+  background: rgba(56,189,248,0.15);
+  border-color: rgba(56,189,248,0.7);
+  color: #22d3ee;
+}
+
+.quest-badge--default {
+  background: rgba(148,163,184,0.15);
+  border-color: rgba(148,163,184,0.7);
+  color: #e5e7eb;
+}
+
+.orangeisland{
+    width: 160px;
+    height: 100px;
+    background: url(orangetownisland.png) no-repeat;
+    background-position: center;
+    background-size: cover;
+    position: absolute;
+    top: 400px;
+    left: 200px;
+}
+
+.syrupisland{
+    width: 160px;
+    height: 100px;
+    background: url(syrupisland.png) no-repeat;
+    background-position: center;
+    background-size: cover;
+    position: absolute;
+    top: 100px;
+    left: 1100px;
+}
+
+.coin{
+    width: 30px;
+    height: 30px;
+    background: url(coin.png) no-repeat;
+    background-size: cover;
+    background-position: center;
+    border: 1px solid transparent;
+    border-radius: 50%;
+    position: absolute;
+    top: 300px;
+    left: 200px;
+}
+
+.bigcoin{
+    width: 40px;
+    height: 40px;
+    background: url(bigcoin.png) no-repeat;
+    background-size: cover;
+    background-position: center;
+    border: 1px solid transparent;
+    border-radius: 50%;
+    position: absolute;
+    top: 300px;
+    left: 200px;
+}
+
+
+.danger{
+    width: 150px;
+    height: 150px;
+    background-color: rgba(255, 0, 10, 0.3);
+    border: 1px solid #0f172a;
+    position: absolute;
+    top: 200px;
+    left: 400px;
+    animation: storm 2s infinite;
+}
+
+.dangerwarning{
+  font-size: 80px;
+  font-weight: 500;
+  position: absolute;
+  top: 0px;
+  left: 210px;
+  -webkit-text-stroke: #000000 1px;
+  z-index: 2000;
+  animation: dangerwarningtext 2s infinite;
+}
+
+.ship{
+    background: url(boat.png) no-repeat;
+    background-position: center;
+    background-size: cover;
+    width: 50px;
+    height: 50px;
+    transform-origin: center;
+    transition: .1s transform;
+    position: absolute;
+    top: 0px;
+    left: 0px;
+}
+
+.hud{
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  position: relative;
+  row-gap: 10px;
+  max-width: 900px;
+  height: auto;
+}
+
+.coinIcon{
+  position: relative;
+  width: 50px;
+  height: 50px;
+  align-items: center;
+  border: 2px solid #0f172a;
+  background: linear-gradient(90deg, #dda029, #fbce3b);
+  border-radius: 4px;
+}
+
+.coinIcon > img{
+  position: absolute;
+  top: 5px;
+  left: 5px;
+}
+
+.hudCoins{
+  height: 50px;
+  width: auto;
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(90deg, #fbce3b, #f8e355);
+  border: 2px solid #0f172a;
+  border-radius: 4px;
+  color: white;
+  text-align: center;
+  font-size: 25px;
+  font-weight: 600;
+  margin-left: 5px;
+}
+
+#coinsCount{
+  font-size: 35px;
+  font-weight: 800;
+}
+
+.levelIcon{
+  margin-left: 10px;
+  position: relative;
+  width: 50px;
+  height: 50px;
+  align-items: center;
+  border: 2px solid #0f172a;
+  background: linear-gradient(90deg, #570b04, #750b02);
+  border-radius: 4px;
+}
+
+.levelIcon > img{ 
+  position: absolute;
+  top: 5px;
+  left: 5px;
+}
+
+.hudLevel{
+  height: 50px;
+  width: auto;
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(90deg, #750b02, #d52011);
+  border: 2px solid #0f172a;
+  border-radius: 4px;
+  color: white;
+  text-align: center;
+  font-size: 25px;
+  font-weight: 600;
+  margin-left: 5px;
+}
+
+#shipLevel{
+  font-size: 35px;
+  font-weight: 800;
+}
+
+.skinIcon{
+  margin-left: 10px;
+  position: relative;
+  width: 50px;
+  height: 50px;
+  align-items: center;
+  border: 2px solid #0f172a;
+  background: linear-gradient(90deg, #000000, #272727);
+  border-radius: 4px;
+}
+
+.skinIcon > img{ 
+  position: absolute;
+  top: 5px;
+  left: 5px;
+}
+
+.hudSkin{
+  height: 50px;
+  width: auto;
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(90deg, #272727, #2d2d2d);
+  border: 2px solid #0f172a;
+  border-radius: 4px;
+  color: white;
+  text-align: center;
+  font-size: 25px;
+  font-weight: 600;
+  margin-left: 5px;
+}
+
+#shipSkin{
+  background: url(boat.png) no-repeat;
+  background-position: center;
+  background-size: cover;
+  width: 50px;
+  height: 50px;
+}
+
+.speedIcon{
+  position: relative;
+  margin-left: 10px;
+  width: 50px;
+  height: 50px;
+  align-items: center;
+  border: 2px solid #0f172a;
+  background: linear-gradient(90deg, #0b82c2, #24cef4);
+  border-radius: 4px;
+}
+
+.speedIcon > img{
+  position: absolute;
+  top: 5px;
+  left: 5px;
+}
+
+.hudSpeed{
+  height: 50px;
+  width: auto;
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(90deg, #24cef4, #acfae1);
+  border: 2px solid #0f172a;
+  border-radius: 4px;
+  color: white;
+  text-align: center;
+  font-size: 25px;
+  font-weight: 600;
+  margin-left: 5px;
+}
+
+#speedAmount{
+  font-size: 35px;
+  font-weight: 800;
+}
+
+#shipUpgradeBtn{
+  height: 60px;
+  width: auto;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(90deg, #272727, #2d2d2d);
+  border: 2px solid #0f172a;
+  border-radius: 4px;
+  color: white;
+  text-align: center;
+  font-family: inherit;
+  font-size: 30px;
+  font-weight: 600;
+  padding: 0;
+  cursor: pointer;
+  transition: .5s all;
+}
+
+#shipUpgradeBtn:hover{
+  transform: scale(1.04) translateY(1px);
+}
+
+#shipUpgradeBtn:active{
+  transform: scale(0.99) translateY(-1px);
+}
+
+#shipUpgradeCost{
+  font-size: 40px;
+  font-weight: 800;
+}
+
+.float {
+  position: absolute;
+  font-weight: 800;
+  font-size: 22px;
+  text-shadow: 2px 2px 4px #000;
+  animation: floatUp 1s ease-out forwards;
+  pointer-events: none;
+  z-index: 2000;
+}
+
+@keyframes floatUp {
+  from { opacity: 1; transform: translateY(0); }
+  to   { opacity: 0; transform: translateY(-40px); }
+}
+
+@keyframes storm {
+  0% { background-color: rgba(255, 0, 0, 0.1); }
+  50% { background-color: rgba(255, 0, 0, 0.4); }
+  100% { background-color: rgba(255, 0, 0, 0.1); }
+}
+
+@keyframes dangerwarningtext{
+  0% { color: rgba(255, 0, 0, 0.2)}
+  50% { color: rgba(255, 0, 0, 0.5)}
+  100% { color: rgba(255, 0, 0, 0.3)}
+}
+
+@keyframes waterShine {
+  from { background-position: 0 0, 0 0; }
+  to   { background-position: 0 0, 400px 400px; }
+}

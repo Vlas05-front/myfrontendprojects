@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ship Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="menu" id="menu">
+        <h2>One Piece<br>Mini Game</h2>
+        <div class="islandalert"></div>
+        <button id="startBtn">Начать игру</button>
+        <button id="resetBtn">Начать заново</button>
+    </div>
+  <div class="game-layout">
+    <div class="sea">
+        <div class="syrupisland"></div>
+        <div class="orangeisland"></div>
+        <div class="dangerwarning"></div>
+        <div class="coin"></div>
+        <div class="bigcoin"></div>
+        <div class="danger"></div>
+        <div class="ship"></div>
+    </div>
+   <div class="quests-hotkey-hint">[Q] QUESTS</div>
+   <div class="quests">
+    <div class="quests-header">
+        <span class="quests-title">QUESTS</span>
+        <span class="quests-hotkey">[Q] to hide</span>
+        <div class="quests-hotkey-hint">[Q] QUESTS</div>
+    </div>
+    <ul id="questsList"></ul>
+   </div>
+  </div>
+    <div class="hud">
+    <div class="coinIcon"><img src="coin.png" alt="coin" width="40" height="40"></div><div class="hudCoins">COINS: <span id="coinsCount">0</span></div>
+    <div class="levelIcon"><img src="level.png" alt="level" width="40" height="40"></div><div class="hudLevel">LEVEL: <span id="shipLevel">0</span></div>
+    <div class="skinIcon"><img src="skin.png" alt="skin" width="40" height="40"></div><div class="hudSkin">SKIN: <span id="shipSkin"></span><span id="shipSkinName">BOAT</span></div>
+    <div class="speedIcon"><img src="speed.png" alt="speed" width="40" height="40"></div><div class="hudSpeed">SPEED: <span id="speedAmount">0</span></div>
+    <button id="shipUpgradeBtn">UPGRADE: <span id="shipUpgradeCost">0</span><img src="coin.png" alt="coin" width="40" height="40"></button>
+    </div>
+    <script src="shipgame.js"></script>
+</body>
+</html>
